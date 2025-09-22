@@ -23,7 +23,7 @@ jobs:
 
       # 3️⃣ 安装依赖
       - name: Install dependencies
-        run: pnpm install
+        run: npm install
 
       # 4️⃣ 构建 Hexo
       - name: Hexo generate
