@@ -1,0 +1,50 @@
+name: Hexo CI/CD Deploy
+
+# 当 push 到 main 分支时触发
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ 拉取仓库代码
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # 2️⃣ 安装 Node.js（16+，Hexo 推荐）
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: "20" # 可根据需要改
+
+      # 3️⃣ 安装依赖
+      - name: Install dependencies
+        run: pnpm install
+
+      # 4️⃣ 构建 Hexo
+      - name: Hexo generate
+        run: |
+          npx hexo clean
+          npx hexo generate
+
+      # 5️⃣ 配置 SSH，加载私钥（使用 GitHub Secrets）
+      - name: Setup SSH key
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.NWZXXBLOG }}
+
+      # 6️⃣ 上传生成的 public 文件到服务器
+      - name: Deploy to server
+        run: |
+          # 上传 public 文件到 Nginx root
+          scp -r ./public/* root@39.103.58.142:/var/www/nwzxxblog.com
+          # 重载 Nginx,让新文件生效
+          ssh root@39.103.58.142 'sudo systemctl reload nginx'
+
+      # 7️⃣ 可选：打印成功信息
+      - name: Deployment complete
+        run: echo "Hexo site deployed successfully!"
