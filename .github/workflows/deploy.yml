@@ -32,6 +32,10 @@ jobs:
           npx hexo generate
 
       # 5️⃣ 配置 SSH，加载私钥（使用 GitHub Secrets）
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H 39.103.58.142 >> ~/.ssh/known_hosts
       - name: Setup SSH key
         uses: webfactory/ssh-agent@v0.9.1
         with:
