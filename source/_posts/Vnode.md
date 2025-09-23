@@ -1,3 +1,12 @@
+---
+layout: denpa
+title: Vnode学习相关
+date: 2025-09-22 9:53:50
+tags: Tech
+categories:
+  - [Tech]
+---
+
 # VNode
 
 vnode 到真实 DOM 在 vue 中采用了 patch 方法，其中先判断了其是否为普通 vnode 或描述组件的 vnode，然后再进行递归直到到达普通 vnode 后，开始进行渲染。
