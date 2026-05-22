@@ -12,7 +12,7 @@
     "version": "8.0.0"
   },
   "dependencies": {
-    "@adobe/css-tools": "^4.4.4",
+    "@adobe/css-tools": "^4.5.0",
     "hexo": "^8.0.0",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
